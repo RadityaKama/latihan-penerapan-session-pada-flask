@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+
+{% block head %}
+<title>Halaman Home</title>
+{% endblock %}
+
+{% block body %}
+<h1>Halaman Home</h1>
+<p>Selamat datang, <strong>{{ session.username }}</strong>!</p> <div class="mb-3"></div>
+<a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a> <h3 class="mt-4">Daftar Pengguna</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Username</th>
+            <th scope="col">Email</th>
+            </tr>
+    </thead>
+    <tbody>
+        {% for row in users %}
+        <tr>
+            <th scope="row">{{ row.0 }}</th>
+            <td>{{ row.1 }}</td>
+            <td>{{ row.3 }}</td> </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
